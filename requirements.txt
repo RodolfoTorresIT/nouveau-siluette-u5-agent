@@ -1,0 +1,17 @@
+# ==============================================================================
+# NOUVEAU SILUETTE - REQUIREMENTS.TXT (UNIDAD 5 INTEL AGENTIC AI)
+# Compatibilidad flexible para pip install
+# ==============================================================================
+
+# Core Agéntico y Orquestación (LangGraph / LangChain)
+langgraph>=0.2.45
+langchain-core>=0.3.15
+langchain-google-genai>=2.0.1
+
+# Runtime de Inferencia Local y Cuantización (Intel OpenVINO)
+openvino-genai>=2024.5.0
+nncf>=2.14.0
+
+# Protocolos HTTP, Validación de Estado y Utilidades
+requests>=2.32.3
+pydantic>=2.9.2
