@@ -1,0 +1,13 @@
+# Entornos virtuales y Python
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Pesos del modelo local (Se descargan mediante el comando del README)
+models/
+*.bin
+*.xml
+
+# Logs de ejecuciones locales de prueba
+audit_log.json
