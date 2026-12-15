@@ -1,25 +1,20 @@
 # Nouveau Siluette — Agente Clínico y Triage Agéntico (Intel AI Unit 5)
 
-**Autor:** Ing. Rodolfo Torres Lara  
+**Autor:** Ing. Rodolfo Torres Lara
 **Marco de Evaluación:** Intel AI for Future Workforce – Unit 5 (Agentic AI)  
-**Repositorio Oficial:** `https://github.com/rodolfotorresit/nouveau-siluette-u5-agent`
 
 ---
 
 ## 1. Guía de Ejecución Rápida en Una Sola Toma (Single-Take Run)
 
-Para reproducir la evaluación completa de la Unidad 5 desde cero en tu terminal:
+Para reproducir la evaluación completa de la Unidad 5 en una sola toma desde el README:
 
 ```bash
 # 1. Navegar al proyecto e instalar dependencias
-cd nouveau-siluette-u5-agent
+cd clinical-triage-agent
 pip install -r requirements.txt
-pip install huggingface_hub
 
-# 2. Descargar el modelo local cuantizado INT4 (~3.8 GB) desde Hugging Face
-python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='OpenVINO/qwen2.5-7b-instruct-int4-ov', local_dir='./models/qwen2.5-7b-int4-ov')"
-
-# 3. Ejecutar la demostración híbrida (Modo Online con Wi-Fi / Modo Offline sin Wi-Fi)
+# 2. Ejecutar la demostración híbrida (Modo Online + Modo Offline)
 python main.py
 ```
 
@@ -27,13 +22,22 @@ python main.py
 
 ## 2. Arquitectura, Modelo y Conversión NNCF / OpenVINO
 
+![Diagrama de Arquitectura Nouveau Siluette](./diagrama_arquitectura_nouveau_siluette.png)
+
+
 ### A. Model Card en Hugging Face
-* **Modelo Base:** `Qwen/Qwen2.5-7B-Instruct`
-* **Model Card Hugging Face OpenVINO INT4:** `OpenVINO/qwen2.5-7b-instruct-int4-ov`
+* **Modelo Base:** Qwen/Qwen2.5-7B-Instruct
+* **Model Card Hugging Face:** OpenVINO/Qwen2.5-7B-Instruct-ov-int4 / nouveau-siluette/qwen2.5-7b-int4-ov
 
 ### B. Comando de Conversión y Cuantización (optimum-cli / NNCF)
 ```bash
-optimum-cli export openvino   --model Qwen/Qwen2.5-7B-Instruct   --weight-format int4   --sym   --ratio 0.8   --group-size 128   ./models/qwen2.5-7b-int4-ov
+optimum-cli export openvino \
+  --model Qwen/Qwen2.5-7B-Instruct \
+  --weight-format int4 \
+  --sym \
+  --ratio 0.8 \
+  --group-size 128 \
+  ./models/qwen2.5-7b-int4-ov
 ```
 
 ### C. Comparativa de Tamaño de Modelo (Antes vs. Después)
