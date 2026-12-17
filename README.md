@@ -22,7 +22,7 @@ python main.py
 
 ## 2. Arquitectura, Modelo y Conversión NNCF / OpenVINO
 
-![Diagrama de Arquitectura Nouveau Siluette](./diagrama_arquitectura_nouveau_siluette.png)
+![Diagrama de Arquitectura Nouveau Siluette](https://github.com/RodolfoTorresIT/nouveau-siluette-u5-agent/blob/main/diagrama_arquitectura_nouveau_siluette%20(3).png)
 
 
 ### A. Model Card en Hugging Face
